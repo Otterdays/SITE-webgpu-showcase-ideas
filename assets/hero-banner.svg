@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="webgpu-showcase-ideas Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0D10"/>
+      <stop offset="55%" stop-color="#12151B"/>
+      <stop offset="100%" stop-color="#0D1016"/>
+    </linearGradient>
+    <radialGradient id="glowAmber" cx="18%" cy="24%" r="55%">
+      <stop offset="0%" stop-color="#E8A848" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E8A848" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="84%" cy="74%" r="52%">
+      <stop offset="0%" stop-color="#49C5B1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#49C5B1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSky" cx="68%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#5AA9E6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#5AA9E6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8A848"/>
+      <stop offset="40%" stop-color="#5AA9E6"/>
+      <stop offset="75%" stop-color="#49C5B1"/>
+      <stop offset="100%" stop-color="#D9785F"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8A848" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#D9785F" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#49C5B1" stop-opacity="0.85"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#A1ACB9" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="card">
+      <rect x="0" y="0" width="1200" height="360" rx="22"/>
+    </clipPath>
+    <clipPath id="rightHalf">
+      <rect x="120" y="0" width="140" height="220"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#dots)"/>
+    <rect width="1200" height="360" fill="url(#glowAmber)"/>
+    <rect width="1200" height="360" fill="url(#glowTeal)"/>
+    <rect width="1200" height="360" fill="url(#glowSky)"/>
+
+    <!-- Top multi-pass accent bar -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accentBar)"/>
+
+    <!-- Right-side stylized split-compare viewport graphic -->
+    <g transform="translate(886, 68)" opacity="0.85">
+      <rect x="0" y="0" width="240" height="220" rx="16" fill="#0F131A" stroke="#252B36" stroke-width="1.5"/>
+
+      <!-- Left half: coarse 0.5x grid circles -->
+      <ellipse cx="120" cy="110" rx="74" ry="26" fill="none" stroke="#5AA9E6" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="120" cy="110" r="34" fill="#0B0D10" stroke="#E8A848" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="72" cy="70" r="3" fill="#5AA9E6" fill-opacity="0.5"/>
+      <circle cx="52" cy="142" r="2.5" fill="#49C5B1" fill-opacity="0.5"/>
+
+      <!-- Right half: crisp reconstructed accretion arcs -->
+      <g clip-path="url(#rightHalf)">
+        <ellipse cx="120" cy="110" rx="82" ry="28" fill="none" stroke="url(#ringGrad)" stroke-width="2.5"/>
+        <ellipse cx="120" cy="110" rx="58" ry="18" fill="none" stroke="#E8A848" stroke-opacity="0.85" stroke-width="1.6"/>
+        <circle cx="120" cy="110" r="34" fill="#0B0D10" stroke="#E8A848" stroke-width="2.5"/>
+        <circle cx="176" cy="64" r="2.5" fill="#EEF1F5" fill-opacity="0.85"/>
+        <circle cx="196" cy="148" r="2" fill="#49C5B1" fill-opacity="0.9"/>
+      </g>
+
+      <!-- Wipe divider line + handle -->
+      <line x1="120" y1="8" x2="120" y2="212" stroke="#EEF1F5" stroke-opacity="0.65" stroke-width="1.5"/>
+      <circle cx="120" cy="110" r="10" fill="#181C24" stroke="#E8A848" stroke-width="1.6"/>
+      <path d="M116 106 l-3 4 l3 4 M124 106 l3 4 l-3 4" fill="none" stroke="#EEF1F5" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Tiny frame budget bar at bottom of mini-viewport -->
+      <rect x="16" y="192" width="44" height="5" rx="2.5" fill="#E8A848"/>
+      <rect x="64" y="192" width="66" height="5" rx="2.5" fill="#5AA9E6"/>
+      <rect x="134" y="192" width="52" height="5" rx="2.5" fill="#49C5B1"/>
+      <rect x="190" y="192" width="34" height="5" rx="2.5" fill="#D9785F"/>
+    </g>
+
+    <!-- Left brand emblem matching index.html -->
+    <g transform="translate(80, 112)">
+      <rect x="0" y="0" width="136" height="136" rx="28" fill="#12151B" stroke="url(#accentBar)" stroke-width="2.2"/>
+      <rect x="34" y="34" width="68" height="68" rx="12" fill="none" stroke="#EEF1F5" stroke-width="3.5"/>
+      <path d="M68 34v68M34 68h68" stroke="#A1ACB9" stroke-width="2.5" stroke-opacity="0.4"/>
+      <circle cx="68" cy="68" r="16" fill="#0B0D10" stroke="#E8A848" stroke-width="3.5"/>
+    </g>
+
+    <!-- Title & Subtitle -->
+    <text x="252" y="160" fill="#EEF1F5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.2">
+      webgpu-showcase-ideas
+    </text>
+    <text x="254" y="206" fill="#A1ACB9" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="400">
+      Interactive blueprint for 5 flagship WebGPU &amp; FSR concepts.
+    </text>
+
+    <!-- Pill tags -->
+    <g transform="translate(254, 238)" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="128" height="32" rx="16" fill="#181C24" stroke="#252B36"/>
+      <text x="64" y="21" text-anchor="middle" fill="#E8A848">5 CONCEPTS</text>
+
+      <rect x="144" y="0" width="122" height="32" rx="16" fill="#181C24" stroke="#252B36"/>
+      <text x="205" y="21" text-anchor="middle" fill="#49C5B1">ZERO DEPS</text>
+
+      <rect x="282" y="0" width="136" height="32" rx="16" fill="#181C24" stroke="#252B36"/>
+      <text x="350" y="21" text-anchor="middle" fill="#5AA9E6">60 / 120 HZ</text>
+    </g>
+
+    <!-- Inner hairline border -->
+    <rect x="1" y="1" width="1198" height="358" rx="21" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2"/>
+  </g>
+</svg>

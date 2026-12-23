@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGPU Flagship Showcase — Visual &amp; Architecture Blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+          <circle cx="12" cy="12" r="4" stroke="#e8a848" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-title">WebGPU Flagship Blueprint</span>
+      </div>
+
+      <nav class="concept-nav" aria-label="Showcase concepts">
+        <button class="concept-tab is-active" data-concept="terrarium" type="button">Living Glass Terrarium</button>
+        <button class="concept-tab" data-concept="blackhole" type="button">Relativistic Black Hole</button>
+        <button class="concept-tab" data-concept="gi" type="button">Zero-Mesh GI World</button>
+        <button class="concept-tab" data-concept="mindpalace" type="button">Living Mind Palace</button>
+        <button class="concept-tab" data-concept="alife" type="button">Artificial Life Engine</button>
+      </nav>
+
+      <div class="telemetry-pill" aria-live="polite">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="fpsReadout">60 fps</span>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span id="scaleReadout">0.5x &rarr; 1.0x</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="studio" aria-label="Interactive visual prototype">
+      <div class="stage-column">
+        <div class="stage-header">
+          <div>
+            <h1 id="conceptTitle">Living Glass Terrarium &amp; Ship-in-a-Bottle Biosphere</h1>
+            <p id="conceptLead" class="stage-lead">
+              A sealed miniature world inside refractive glass — complete with custom-modeled creatures, procedural IK, micro-climate mist, and optical caustics reconstructed at 120Hz.
+            </p>
+          </div>
+          <button id="shortlistBtn" class="shortlist-btn" type="button" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L12 16.77l-5.2 2.75.99-5.8-4.21-4.1 5.82-.85L12 3.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Shortlist</span>
+          </button>
+        </div>
+
+        <div class="viewport-frame" id="viewportFrame">
+          <canvas id="stageCanvas" aria-label="Interactive concept simulation"></canvas>
+
+          <div class="viewport-badges" id="splitBadges">
+            <span class="vp-badge vp-badge-left" id="leftBadge">RAW 0.5x INTERNAL PASS</span>
+            <span class="vp-badge vp-badge-right" id="rightBadge">TEMPORAL + FSR RCAS OUTPUT</span>
+          </div>
+
+          <div class="wipe-line" id="wipeLine" role="slider" tabindex="0"
+               aria-label="Split screen comparison between raw half-resolution pass and upscaled output"
+               aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+            <div class="wipe-handle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <p class="interaction-hint" id="interactionHint">
+          Click or tap the glass to ripple the vessel and attract the creatures &middot; Slide the center bar to compare raw vs. FSR output
+        </p>
+
+        <div class="stage-toolbar">
+          <div class="mode-group" role="group" aria-label="Inspection view mode">
+            <button class="mode-btn is-active" data-view="split" type="button">Split Compare</button>
+            <button class="mode-btn" data-view="final" type="button">Final Output</button>
+            <button class="mode-btn" data-view="xray" type="button">X-Ray Vectors</button>
+          </div>
+
+          <div class="device-group" role="group" aria-label="Simulated device budget">
+            <button class="device-btn is-active" data-device="laptop" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M1.5 19h21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Laptop 120Hz</span>
+            </button>
+            <button class="device-btn" data-device="phone" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="7" y="2.5" width="10" height="19" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M11 18.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Phone 60Hz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="spec-column" aria-label="Concept breakdown">
+        <div class="spec-section">
+          <h2>The 15-second in-person moment</h2>
+          <p id="specMoment"></p>
+        </div>
+
+        <div class="spec-section">
+          <h2>Why it demonstrates deep mastery</h2>
+          <p id="specMastery"></p>
+        </div>
+
+        <div class="spec-section">
+          <h2>GPU frame budget</h2>
+          <div class="budget-bar" id="budgetBar" aria-hidden="true"></div>
+          <ul class="pass-list" id="passList"></ul>
+        </div>
+
+        <div class="spec-section">
+          <h2>Adaptive scaling rules</h2>
+          <dl class="scaling-dl" id="scalingList"></dl>
+        </div>
+
+        <div class="spec-section spec-notes">
+          <label for="conceptNote">Your notes on this concept</label>
+          <textarea id="conceptNote" rows="2" placeholder="Jot down personal twists, topics from your brain, or visual ideas..."></textarea>
+        </div>
+      </aside>
+    </section>
+
+    <section class="pipeline-section" aria-labelledby="pipelineHeading">
+      <div class="section-head">
+        <h2 id="pipelineHeading">How extreme performance works in WebGPU</h2>
+        <p class="section-intro">
+          Brute-forcing 4K raymarching or a million particles melts phone GPUs. Instead, AAA engines render a smaller, noisier internal frame and mathematically reconstruct sharpness across time and space. Click each stage to trace a single frame.
+        </p>
+      </div>
+
+      <div class="pipeline-strip" role="tablist" aria-label="WebGPU and FSR rendering pipeline stages">
+        <button class="pipe-step is-active" data-stage="0" role="tab" aria-selected="true" type="button">
+          <span class="pipe-num">1</span>
+          <span class="pipe-name">GPU Compute &amp; Culling</span>
+          <span class="pipe-ms">~1.4 ms</span>
+        </button>
+        <button class="pipe-step" data-stage="1" role="tab" aria-selected="false" type="button">
+          <span class="pipe-num">2</span>
+          <span class="pipe-name">Half-Res Shading</span>
+          <span class="pipe-ms">~3.8 ms</span>
+        </button>
+        <button class="pipe-step" data-stage="2" role="tab" aria-selected="false" type="button">
+          <span class="pipe-num">3</span>
+          <span class="pipe-name">Motion Vectors &amp; Jitter</span>
+          <span class="pipe-ms">~0.6 ms</span>
+        </button>
+        <button class="pipe-step" data-stage="3" role="tab" aria-selected="false" type="button">
+          <span class="pipe-num">4</span>
+          <span class="pipe-name">Temporal + FSR EASU</span>
+          <span class="pipe-ms">~1.2 ms</span>
+        </button>
+        <button class="pipe-step" data-stage="4" role="tab" aria-selected="false" type="button">
+          <span class="pipe-num">5</span>
+          <span class="pipe-name">RCAS &amp; Governor</span>
+          <span class="pipe-ms">~0.5 ms</span>
+        </button>
+      </div>
+
+      <div class="pipeline-detail" id="pipelineDetail" role="tabpanel">
+        <div class="pipeline-copy">
+          <h3 id="stageTitle"></h3>
+          <p id="stageMentalModel"></p>
+          <p id="stageWhyItMatters" class="stage-callout"></p>
+        </div>
+        <div class="pipeline-code">
+          <div class="code-label" id="stageCodeLabel">WGSL mental model</div>
+          <pre><code id="stageCode"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="matrix-section" aria-labelledby="matrixHeading">
+      <div class="section-head">
+        <h2 id="matrixHeading">Compare all five flagship directions</h2>
+        <p class="section-intro">
+          Click any row to load its live simulation above. Use this table to weigh visual drama, tactile charm, and how personally each concept reflects your mind.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Instant visual hook</th>
+              <th>Knowledge domains shown</th>
+              <th>Core WebGPU tech</th>
+              <th>Phone feasibility</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Built as a standalone local blueprint &mdash; runs directly in any browser with zero dependencies.</p>
+      <p class="footer-shortcut">Keyboard: <kbd>1</kbd>&ndash;<kbd>5</kbd> switch concepts &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move comparison bar when focused</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
